@@ -15,7 +15,12 @@
       "WebFetch(domain:en.wikipedia.org)",
       "WebFetch(domain:www.aljazeera.com)",
       "WebFetch(domain:www.cnn.com)",
-      "WebFetch(domain:simple.wikipedia.org)"
+      "WebFetch(domain:simple.wikipedia.org)",
+      "Bash(read f:*)",
+      "Bash(comm:*)",
+      "Bash(sort:*)",
+      "Bash(node:*)",
+      "Bash(python3:*)"
     ]
   }
 }

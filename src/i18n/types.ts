@@ -17,9 +17,20 @@ export interface UIStrings {
   layerEconomic: string;
   layerDiplomatic: string;
   layerEnergy: string;
+  regionGulf: string;
+  regionLevant: string;
+  regionMajorPower: string;
+  regionOther: string;
+  tableTitle: string;
+  colNation: string;
+  colPop: string;
+  colGdp: string;
+  colDef: string;
+  colArea: string;
   visits: string;
   sourceCode: string;
   buyMeACoffee: string;
+  copyright: string;
 }
 
 export interface NationStrings {

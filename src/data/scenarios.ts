@@ -13,7 +13,7 @@ export const scenarios: Scenario[] = [
     id: "iran-israel",
     title: "Iran–Israel Shadow War",
     subtitle: "Proxy networks, nuclear tensions, and the allies drawn in on each side",
-    focusNodes: ["iran", "israel", "usa", "russia", "iraq", "saudi", "syria", "lebanon", "yemen"],
+    focusNodes: ["iran", "israel", "usa", "russia", "iraq", "saudi", "syria", "lebanon", "yemen", "hamas"],
     layers: ["military", "diplomatic"],
   },
   {
@@ -41,7 +41,7 @@ export const scenarios: Scenario[] = [
     id: "proxy-wars",
     title: "Proxy Battlegrounds",
     subtitle: "Syria, Lebanon, Yemen — where great-power rivalries play out through local forces",
-    focusNodes: ["iran", "israel", "usa", "russia", "turkey", "saudi", "uae", "syria", "lebanon", "yemen"],
+    focusNodes: ["iran", "israel", "usa", "russia", "turkey", "saudi", "uae", "syria", "lebanon", "yemen", "hamas"],
     layers: ["military"],
   },
   {

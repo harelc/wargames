@@ -1,15 +1,15 @@
 import { UIStrings, NationStrings, RelationshipStrings, ScenarioStrings } from "./types";
 
 export const ui: UIStrings = {
-  title: "Alliance Web",
-  defaultSubtitle: "Explore the web of military, economic, diplomatic, and energy ties between 25 nations shaping the Middle East.",
+  title: "Tangled Interests",
+  defaultSubtitle: "Explore the web of military, economic, diplomatic, and energy ties between 28 nations shaping the Middle East.",
   searchPlaceholder: "Search nation...",
   legendTitle: "Legend",
-  legendCooperative: "Cooperative",
-  legendHostile: "Hostile / Sanctioned",
+  legendCooperative: "Friendly",
+  legendHostile: "Hostile",
   legendActiveConflict: "Active conflict",
   activeCurrentEvents: "Active / Current events",
-  sentimentCooperative: "Cooperative",
+  sentimentCooperative: "Friendly",
   sentimentHostile: "Hostile",
   sentimentNeutral: "Neutral",
   strength: "Strength",
@@ -17,14 +17,25 @@ export const ui: UIStrings = {
   layerEconomic: "Economic",
   layerDiplomatic: "Diplomatic",
   layerEnergy: "Energy",
+  regionGulf: "Gulf",
+  regionLevant: "Levant",
+  regionMajorPower: "Major Power",
+  regionOther: "Other",
+  tableTitle: "Nation Data",
+  colNation: "Nation",
+  colPop: "Pop",
+  colGdp: "GDP",
+  colDef: "Def",
+  colArea: "Area",
   visits: "visits",
   sourceCode: "Source Code",
   buyMeACoffee: "Buy me a coffee",
+  copyright: "© 2026 Harel Cain",
 };
 
 export const nations: Record<string, NationStrings> = {
   iran: { name: "Iran", description: "Islamic Republic. Regional power, OPEC member, under heavy Western sanctions." },
-  israel: { name: "Israel", description: "Key US ally in the Middle East. Nuclear-armed. Abraham Accords signatory." },
+  israel: { name: "Israel", description: "Key US ally. Nuclear-armed. Abraham Accords signatory. Waging multi-front campaign in Gaza, Lebanon, and against Iran since October 2023." },
   usa: { name: "United States", description: "Global superpower. Largest military spender. Major Middle East presence." },
   saudi: { name: "Saudi Arabia", description: "Largest oil exporter. OPEC leader. GCC founding member." },
   uae: { name: "UAE", description: "Gulf financial hub. Abraham Accords signatory. Major arms buyer." },
@@ -48,7 +59,9 @@ export const nations: Record<string, NationStrings> = {
   yemen: { name: "Yemen", description: "Civil war since 2014. Iran-backed Houthis control north. Saudi-led coalition intervention." },
   greece: { name: "Greece", description: "NATO and EU member. Eastern Mediterranean energy disputes with Turkey. Growing Israel partnership." },
   cyprus: { name: "Cyprus", description: "Divided island — Turkish-occupied north since 1974. EU member. Eastern Mediterranean gas discoveries." },
-};
+  eu: { name: "European Union", description: "Political and economic union of 27 member states. Single market. Major trade bloc and regulatory power." },
+  hamas: { name: "Hamas", description: "Islamist militant organization and former de facto ruler of Gaza. Designated as terrorist organization by the US, EU, and Israel. Launched attack on Israel on October 7, 2023." },
+  pa: { name: "Palestinian Authority", description: "Interim self-governing body for parts of the West Bank. Led by Fatah/PLO under President Mahmoud Abbas. Weakened by Israeli military operations in the West Bank and sidelined from post-war Gaza planning." },};
 
 // Relationship strings are keyed by "source:target:layer"
 export const relationships: Record<string, RelationshipStrings> = {};

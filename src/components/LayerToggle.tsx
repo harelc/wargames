@@ -1,6 +1,13 @@
-import { Layer, LAYER_COLORS, LAYER_LABELS } from "../data/relationships";
+import { Layer, LAYER_COLORS } from "../data/relationships";
+import { useI18n } from "../i18n/context";
 
 const LAYERS: Layer[] = ["military", "economic", "diplomatic", "energy"];
+const LAYER_KEYS: Record<Layer, "layerMilitary" | "layerEconomic" | "layerDiplomatic" | "layerEnergy"> = {
+  military: "layerMilitary",
+  economic: "layerEconomic",
+  diplomatic: "layerDiplomatic",
+  energy: "layerEnergy",
+};
 
 interface Props {
   activeLayers: Set<Layer>;
@@ -8,6 +15,8 @@ interface Props {
 }
 
 export default function LayerToggle({ activeLayers, onToggle }: Props) {
+  const { t } = useI18n();
+
   return (
     <div className="flex flex-wrap gap-2 pointer-events-auto">
       {LAYERS.map((layer) => {
@@ -28,7 +37,7 @@ export default function LayerToggle({ activeLayers, onToggle }: Props) {
               className="w-2.5 h-2.5 rounded-full"
               style={{ backgroundColor: active ? color : "#cbd5e1" }}
             />
-            {LAYER_LABELS[layer]}
+            {t[LAYER_KEYS[layer]]}
           </button>
         );
       })}

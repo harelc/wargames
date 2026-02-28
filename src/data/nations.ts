@@ -11,7 +11,7 @@ export interface Nation {
 
 export const nations: Nation[] = [
   { id: "iran", name: "Iran", region: "gulf", flagEmoji: "🇮🇷", flagCode: "ir", description: "Islamic Republic. Regional power, OPEC member, under heavy Western sanctions." },
-  { id: "israel", name: "Israel", region: "levant", flagEmoji: "🇮🇱", flagCode: "il", description: "Key US ally in the Middle East. Nuclear-armed. Abraham Accords signatory." },
+  { id: "israel", name: "Israel", region: "levant", flagEmoji: "🇮🇱", flagCode: "il", description: "Key US ally. Nuclear-armed. Abraham Accords signatory. Waging multi-front campaign in Gaza, Lebanon, and against Iran since October 2023." },
   { id: "usa", name: "United States", region: "major_power", flagEmoji: "🇺🇸", flagCode: "us", description: "Global superpower. Largest military spender. Major Middle East presence." },
   { id: "saudi", name: "Saudi Arabia", region: "gulf", flagEmoji: "🇸🇦", flagCode: "sa", description: "Largest oil exporter. OPEC leader. GCC founding member." },
   { id: "uae", name: "UAE", region: "gulf", flagEmoji: "🇦🇪", flagCode: "ae", description: "Gulf financial hub. Abraham Accords signatory. Major arms buyer." },
@@ -35,6 +35,8 @@ export const nations: Nation[] = [
   { id: "yemen", name: "Yemen", region: "gulf", flagEmoji: "🇾🇪", flagCode: "ye", description: "Civil war since 2014. Iran-backed Houthis control north. Saudi-led coalition intervention." },
   { id: "greece", name: "Greece", region: "other", flagEmoji: "🇬🇷", flagCode: "gr", description: "NATO and EU member. Eastern Mediterranean energy disputes with Turkey. Growing Israel partnership." },
   { id: "cyprus", name: "Cyprus", region: "other", flagEmoji: "🇨🇾", flagCode: "cy", description: "Divided island — Turkish-occupied north since 1974. EU member. Eastern Mediterranean gas discoveries." },
-];
+  { id: "eu", name: "European Union", region: "major_power", flagEmoji: "🇪🇺", flagCode: "eu", description: "Political and economic union of 27 member states. Single market. Major trade bloc and regulatory superpower." },
+  { id: "hamas", name: "Hamas", region: "levant", flagEmoji: "🇵🇸", flagCode: "ps", description: "Islamist militant group and former de-facto government of Gaza. Designated terrorist organization by the US, EU, and Israel. Launched the October 7, 2023 attack on Israel." },
+  { id: "pa", name: "Palestinian Authority", region: "levant", flagEmoji: "🇵🇸", flagCode: "ps", description: "Interim self-governing body for parts of the West Bank. Led by Fatah/PLO under President Mahmoud Abbas. Weakened by Israeli military operations in the West Bank and sidelined from post-war Gaza planning." },];
 
 export const nationMap = new Map(nations.map(n => [n.id, n]));

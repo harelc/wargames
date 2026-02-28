@@ -1,23 +1,25 @@
-import { Relationship, LAYER_COLORS, LAYER_LABELS } from "../data/relationships";
+import { Relationship, LAYER_COLORS } from "../data/relationships";
 import { nationMap } from "../data/nations";
+import { useI18n } from "../i18n/context";
+import SentimentIcon from "./SentimentIcon";
 
 interface Props {
   relationship: Relationship;
   position: { x: number; y: number };
-  onClose: () => void;
 }
 
-export default function EdgePanel({ relationship: r, position, onClose }: Props) {
+export default function EdgePanel({ relationship: r, position }: Props) {
+  const { t, nation, rel } = useI18n();
   const source = nationMap.get(r.source);
   const target = nationMap.get(r.target);
   if (!source || !target) return null;
 
-  const sentimentIcon =
-    r.sentiment === "positive" ? "🤝" : r.sentiment === "negative" ? "⚔️" : "◦";
+  const translated = rel(r.source, r.target, r.layer);
   const sentimentLabel =
-    r.sentiment === "positive" ? "Cooperative" : r.sentiment === "negative" ? "Hostile" : "Neutral";
+    r.sentiment === "positive" ? t.sentimentCooperative : r.sentiment === "negative" ? t.sentimentHostile : t.sentimentNeutral;
 
-  // Position the popup near click but keep it on screen
+  const layerKey = `layer${r.layer.charAt(0).toUpperCase() + r.layer.slice(1)}` as keyof typeof t;
+
   const style: React.CSSProperties = {
     left: Math.min(position.x + 10, window.innerWidth - 340),
     top: Math.min(position.y - 20, window.innerHeight - 280),
@@ -25,26 +27,18 @@ export default function EdgePanel({ relationship: r, position, onClose }: Props)
 
   return (
     <div
-      className="absolute z-30 w-80 bg-white/95 backdrop-blur rounded-xl border border-slate-200 shadow-xl overflow-hidden"
+      className="absolute z-30 w-80 bg-white/80 glass-panel rounded-xl border border-slate-200 shadow-xl overflow-hidden pointer-events-none"
       style={style}
     >
       <div
-        className="px-4 py-2.5 flex items-center justify-between"
+        className="px-4 py-2.5 flex items-center gap-2 text-sm font-semibold text-slate-700"
         style={{ backgroundColor: LAYER_COLORS[r.layer] + "15" }}
       >
-        <div className="flex items-center gap-2 text-sm font-semibold text-slate-700">
-          <span>{source.flagEmoji}</span>
-          <span>{source.name}</span>
-          <span className="text-slate-400">&harr;</span>
-          <span>{target.flagEmoji}</span>
-          <span>{target.name}</span>
-        </div>
-        <button
-          onClick={onClose}
-          className="text-slate-400 hover:text-slate-600 text-lg leading-none"
-        >
-          &times;
-        </button>
+        <span>{source.flagEmoji}</span>
+        <span>{nation(r.source).name}</span>
+        <span className="text-slate-400">&harr;</span>
+        <span>{target.flagEmoji}</span>
+        <span>{nation(r.target).name}</span>
       </div>
       <div className="px-4 py-3 space-y-2">
         <div className="flex items-center justify-between">
@@ -55,20 +49,14 @@ export default function EdgePanel({ relationship: r, position, onClose }: Props)
               backgroundColor: LAYER_COLORS[r.layer] + "18",
             }}
           >
-            {LAYER_LABELS[r.layer]}
+            {t[layerKey] as string}
           </span>
-          <span className="text-xs text-slate-500">
-            {sentimentIcon} {sentimentLabel} · Strength {r.strength}/5
+          <span className="text-xs text-slate-500 flex items-center gap-1">
+            <SentimentIcon sentiment={r.sentiment} size={16} /> {sentimentLabel} · {t.strength} {r.strength}/5
           </span>
         </div>
-        <h4 className="text-sm font-semibold text-slate-800">{r.label}</h4>
-        <p className="text-xs text-slate-600 leading-relaxed">{r.description}</p>
-        {r.active && (
-          <div className="flex items-center gap-1.5 text-xs text-red-600 font-medium">
-            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-            Active / Current events
-          </div>
-        )}
+        <h4 className="text-sm font-semibold text-slate-800">{translated?.label ?? r.label}</h4>
+        <p className="text-xs text-slate-600 leading-relaxed">{translated?.description ?? r.description}</p>
       </div>
     </div>
   );
