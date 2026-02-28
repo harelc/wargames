@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAFAF8;
+  --color-cream-dark: #F0F0EC;
+  --color-military: #DC2626;
+  --color-military-light: #FCA5A5;
+  --color-economic: #16A34A;
+  --color-economic-light: #86EFAC;
+  --color-diplomatic: #2563EB;
+  --color-diplomatic-light: #93C5FD;
+  --color-energy: #CA8A04;
+  --color-energy-light: #FDE047;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-cream);
+  overflow: hidden;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { stroke-opacity: 0.25; }
+  50% { stroke-opacity: 0.75; }
+}
+
+.edge-active {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+.edge-line {
+  transition: stroke-opacity 0.4s ease, stroke-width 0.4s ease;
+}
+
+.node-group {
+  cursor: pointer;
+  transition: opacity 0.4s ease;
+}
