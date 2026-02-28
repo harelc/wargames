@@ -10,7 +10,12 @@
       "Bash(curl:*)",
       "Bash(lsof:*)",
       "Bash(wc:*)",
-      "Bash(git:*)"
+      "Bash(git:*)",
+      "WebSearch",
+      "WebFetch(domain:en.wikipedia.org)",
+      "WebFetch(domain:www.aljazeera.com)",
+      "WebFetch(domain:www.cnn.com)",
+      "WebFetch(domain:simple.wikipedia.org)"
     ]
   }
 }
