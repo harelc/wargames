@@ -117,7 +117,13 @@ export function useForceGraph(
 
     const defs = svg.append("defs");
 
-;
+    // Glow filter for hovered edges
+    const glowFilter = defs.append("filter").attr("id", "edge-glow").attr("x", "-50%").attr("y", "-50%").attr("width", "200%").attr("height", "200%");
+    glowFilter.append("feGaussianBlur").attr("in", "SourceGraphic").attr("stdDeviation", "3").attr("result", "blur");
+    glowFilter.append("feColorMatrix").attr("in", "blur").attr("type", "saturate").attr("values", "3").attr("result", "glow");
+    const glowMerge = glowFilter.append("feMerge");
+    glowMerge.append("feMergeNode").attr("in", "glow");
+    glowMerge.append("feMergeNode").attr("in", "SourceGraphic");
 
     const nodes: SimNode[] = nations.map((n) => ({
       id: n.id,
@@ -272,18 +278,23 @@ export function useForceGraph(
           const [x, y] = d3.pointer(event, svgEl);
           opts.onEdgeHover(d._rel, x, y);
         }
-        // Highlight all edges in the same ribbon group
+        // Highlight all edges in the same ribbon group with glow effect
         const sId = typeof d.source === "string" ? d.source : (d.source as SimNode).id;
         const tId = typeof d.target === "string" ? d.target : (d.target as SimNode).id;
         const pairKey = sId < tId ? `${sId}|${tId}` : `${tId}|${sId}`;
+        // Dim all other visible edges
         edgeSelection.each(function (e) {
+          const el = d3.select(this);
+          if (el.attr("display") === "none") return;
           const esId = typeof e.source === "string" ? e.source : (e.source as SimNode).id;
           const etId = typeof e.target === "string" ? e.target : (e.target as SimNode).id;
           const eKey = esId < etId ? `${esId}|${etId}` : `${etId}|${esId}`;
           if (eKey === pairKey) {
-            d3.select(this)
-              .attr("stroke-opacity", 0.85)
-              .attr("stroke-width", (e._offsetCount ?? 1) > 1 ? STRIPE_WIDTH + 1 : e.strength * 2.5);
+            el.attr("stroke-opacity", 1)
+              .attr("stroke-width", (e._offsetCount ?? 1) > 1 ? STRIPE_WIDTH + 3 : e.strength * 3.5)
+              .attr("filter", "url(#edge-glow)");
+          } else {
+            el.attr("stroke-opacity", 0.15);
           }
         });
       })
@@ -297,6 +308,7 @@ export function useForceGraph(
         const isRibbon = (d: SimLink) => (d._offsetCount ?? 1) > 1;
         edgeSelection.each(function (d) {
           const el = d3.select(this);
+          el.attr("filter", null); // remove glow
           if (el.attr("display") === "none") return;
           const sId = typeof d.source === "string" ? d.source : (d.source as SimNode).id;
           const tId = typeof d.target === "string" ? d.target : (d.target as SimNode).id;
